@@ -31,14 +31,14 @@ export const ingredientsSlice = createSlice({
       // Когда запрос начался
       .addCase(fetchIngredients.pending, (state) => {
         state.isLoading = true;
-        state.error = null; // сбрасываем ошибку, если была
+        state.error = null;
       })
-      // Когда запрос выполнился успешно
+
       .addCase(fetchIngredients.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.items = action.payload; // сохраняем полученные ингредиенты
+        state.items = action.payload;
       })
-      // Когда запрос провалился
+
       .addCase(fetchIngredients.rejected, (state, action) => {
         state.isLoading = false;
         state.error = action.error.message || 'Что-то пошло не так';

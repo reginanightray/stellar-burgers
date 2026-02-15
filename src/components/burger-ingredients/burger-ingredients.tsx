@@ -7,6 +7,7 @@ import { useSelector } from '../../services/store';
 
 export const BurgerIngredients: FC = () => {
   /** TODO: взять переменные из стора */
+
   const items = useSelector((state) => state.ingredients.items);
   const buns: TIngredient[] = items.filter((item) => item.type === 'bun');
   const mains: TIngredient[] = items.filter((item) => item.type === 'main');
