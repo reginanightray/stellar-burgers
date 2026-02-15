@@ -22,20 +22,21 @@ import {
   useNavigate
 } from 'react-router-dom';
 import { ProtectedRoute } from '../ProtectedRoute';
-import { useDispatch } from '../../services/store';
+import { useDispatch, useSelector } from '../../services/store';
 import { useEffect } from 'react';
 import { fetchIngredients } from '../../services/slices/ingredientsSlice';
+import { checkUserAuth } from '../../services/slices/userSlice';
 
 const App = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const location = useLocation();
-
   const state = location.state as TLocationState | null;
   const background = state?.background;
 
   useEffect(() => {
-    dispatch(fetchIngredients()); // ← загружаем ингредиенты при старте
+    dispatch(fetchIngredients());
+    dispatch(checkUserAuth());
   }, [dispatch]);
 
   return (
@@ -46,27 +47,28 @@ const App = () => {
         <Route path='/feed' element={<Feed />} />
         <Route
           path='/login'
-          element={<ProtectedRoute isAuth element={<Login />} />}
+          element={<ProtectedRoute onlyUnAuth element={<Login />} />}
         />
         <Route
           path='/register'
-          element={<ProtectedRoute isAuth element={<Register />} />}
+          element={<ProtectedRoute onlyUnAuth element={<Register />} />}
         />
         <Route
           path='/forgot-password'
-          element={<ProtectedRoute isAuth element={<ForgotPassword />} />}
+          element={<ProtectedRoute onlyUnAuth element={<ForgotPassword />} />}
         />
         <Route
           path='/reset-password'
-          element={<ProtectedRoute isAuth element={<ResetPassword />} />}
+          element={<ProtectedRoute onlyUnAuth element={<ResetPassword />} />}
         />
         <Route
           path='/profile'
-          element={<ProtectedRoute isAuth element={<Profile />} />}
-        >
-          <Route path='orders' element={<ProfileOrders />} />
-        </Route>
-
+          element={<ProtectedRoute element={<Profile />} />}
+        />
+        <Route path='profile/orders' element={<ProfileOrders />} />
+        <Route path='/feed/:number' element={<OrderInfo />} />
+        <Route path='/ingredients/:id' element={<IngredientDetails />} />
+        <Route path='/profile/orders/:number' element={<ProtectedRoute element={<OrderInfo />} />} />
         <Route path='*' element={<NotFound404 />} />
       </Routes>
       {background && (
@@ -74,7 +76,7 @@ const App = () => {
           <Route
             path='/feed/:number'
             element={
-              <Modal title='' onClose={() => navigate(-1)}>
+              <Modal title='Информация о заказе' onClose={() => navigate(-1)}>
                 <OrderInfo />
               </Modal>
             }
