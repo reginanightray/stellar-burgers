@@ -9,7 +9,7 @@ import { fetchOrderByNumber } from '../../services/slices/orderSlice';
 export const OrderInfo: FC = () => {
   const dispatch = useDispatch();
   const { number } = useParams();
-  /** TODO: взять переменные orderData и ingredients из стора */
+
   const orderData = useSelector((store) => store.orders.orderDetails);
 
   const ingredients: TIngredient[] = useSelector(
@@ -20,7 +20,7 @@ export const OrderInfo: FC = () => {
       dispatch(fetchOrderByNumber(Number(number)));
     }
   }, [dispatch, number]);
-  /* Готовим данные для отображения */
+
   const orderInfo = useMemo(() => {
     if (!orderData || !ingredients.length) return null;
 

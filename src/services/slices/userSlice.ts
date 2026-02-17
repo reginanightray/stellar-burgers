@@ -1,4 +1,3 @@
-// src/services/slices/userSlice.ts
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import {
   loginUserApi,
@@ -26,7 +25,6 @@ const initialState: TUserState = {
   error: null
 };
 
-// Регистрация
 export const registerUser = createAsyncThunk(
   'user/register',
   async (data: TRegisterData) => {
@@ -35,7 +33,6 @@ export const registerUser = createAsyncThunk(
   }
 );
 
-// Авторизация
 export const loginUser = createAsyncThunk(
   'user/login',
   async (data: TLoginData) => {
@@ -44,20 +41,17 @@ export const loginUser = createAsyncThunk(
   }
 );
 
-// Выход
 export const logoutUser = createAsyncThunk('user/logout', async () => {
   await logoutApi();
   localStorage.removeItem('refreshToken');
   deleteCookie('accessToken');
 });
 
-// Получение данных пользователя
 export const getUser = createAsyncThunk('user/getUser', async () => {
   const response = await getUserApi();
   return response;
 });
 
-// Обновление данных пользователя
 export const updateUser = createAsyncThunk(
   'user/update',
   async (data: Partial<TRegisterData>) => {
@@ -66,7 +60,6 @@ export const updateUser = createAsyncThunk(
   }
 );
 
-// Проверка авторизации (при загрузке приложения)
 export const checkUserAuth = createAsyncThunk(
   'user/checkAuth',
   async (_, { dispatch }) => {
@@ -90,7 +83,7 @@ export const userSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      // Регистрация
+
       .addCase(registerUser.pending, (state) => {
         state.isLoading = true;
         state.error = null;
@@ -107,7 +100,6 @@ export const userSlice = createSlice({
         state.error = action.error.message || 'Registration failed';
       })
 
-      // Авторизация
       .addCase(loginUser.pending, (state) => {
         state.isLoading = true;
         state.error = null;
@@ -124,7 +116,6 @@ export const userSlice = createSlice({
         state.error = action.error.message || 'Login failed';
       })
 
-      // Выход
       .addCase(logoutUser.pending, (state) => {
         state.isLoading = true;
         state.error = null;
@@ -138,7 +129,6 @@ export const userSlice = createSlice({
         state.error = action.error.message || 'Logout failed';
       })
 
-      // Получение данных пользователя
       .addCase(getUser.pending, (state) => {
         state.isLoading = true;
         state.error = null;
@@ -152,7 +142,6 @@ export const userSlice = createSlice({
         state.error = action.error.message || 'Failed to get user';
       })
 
-      // Обновление данных пользователя
       .addCase(updateUser.pending, (state) => {
         state.isLoading = true;
         state.error = null;

@@ -68,7 +68,10 @@ const App = () => {
         <Route path='profile/orders' element={<ProfileOrders />} />
         <Route path='/feed/:number' element={<OrderInfo />} />
         <Route path='/ingredients/:id' element={<IngredientDetails />} />
-        <Route path='/profile/orders/:number' element={<ProtectedRoute element={<OrderInfo />} />} />
+        <Route
+          path='/profile/orders/:number'
+          element={<ProtectedRoute element={<OrderInfo />} />}
+        />
         <Route path='*' element={<NotFound404 />} />
       </Routes>
       {background && (

@@ -28,7 +28,7 @@ export const ingredientsSlice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder
-      // Когда запрос начался
+
       .addCase(fetchIngredients.pending, (state) => {
         state.isLoading = true;
         state.error = null;
