@@ -19,7 +19,8 @@ import {
   Route,
   Location,
   useLocation,
-  useNavigate
+  useNavigate,
+  useMatch
 } from 'react-router-dom';
 import { ProtectedRoute } from '../ProtectedRoute';
 import { useDispatch, useSelector } from '../../services/store';
@@ -38,6 +39,13 @@ const App = () => {
     dispatch(fetchIngredients());
     dispatch(checkUserAuth());
   }, [dispatch]);
+
+  const feedMatch = useMatch('/feed/:number');
+  const profileOrderMatch = useMatch('/profile/orders/:number');
+
+  const orderNumber =
+    feedMatch?.params.number || profileOrderMatch?.params.number;
+  const modalTitle = orderNumber ? `#${orderNumber}` : '';
 
   return (
     <div className={styles.app}>
@@ -79,7 +87,7 @@ const App = () => {
           <Route
             path='/feed/:number'
             element={
-              <Modal title='Информация о заказе' onClose={() => navigate(-1)}>
+              <Modal title={modalTitle} onClose={() => navigate(-1)}>
                 <OrderInfo />
               </Modal>
             }
@@ -95,7 +103,7 @@ const App = () => {
           <Route
             path='/profile/orders/:number'
             element={
-              <Modal title='Информация о заказе' onClose={() => navigate(-1)}>
+              <Modal title={modalTitle} onClose={() => navigate(-1)}>
                 <OrderInfo />
               </Modal>
             }

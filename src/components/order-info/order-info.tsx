@@ -54,11 +54,14 @@ export const OrderInfo: FC = () => {
       0
     );
 
+    const status = orderData.status;
+
     return {
       ...orderData,
       ingredientsInfo,
       date,
-      total
+      total,
+      status
     };
   }, [orderData, ingredients]);
 

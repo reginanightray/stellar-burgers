@@ -29,7 +29,10 @@ export const registerUser = createAsyncThunk(
   'user/register',
   async (data: TRegisterData) => {
     const response = await registerUserApi(data);
-    return response;
+    localStorage.setItem('refreshToken', response.refreshToken);
+    setCookie('accessToken', response.accessToken);
+    return response.user;
+    1;
   }
 );
 
@@ -37,7 +40,9 @@ export const loginUser = createAsyncThunk(
   'user/login',
   async (data: TLoginData) => {
     const response = await loginUserApi(data);
-    return response;
+    localStorage.setItem('refreshToken', response.refreshToken);
+    setCookie('accessToken', response.accessToken);
+    return response.user;
   }
 );
 
@@ -49,14 +54,14 @@ export const logoutUser = createAsyncThunk('user/logout', async () => {
 
 export const getUser = createAsyncThunk('user/getUser', async () => {
   const response = await getUserApi();
-  return response;
+  return response.user;
 });
 
 export const updateUser = createAsyncThunk(
   'user/update',
   async (data: Partial<TRegisterData>) => {
     const response = await updateUserApi(data);
-    return response;
+    return response.user;
   }
 );
 
@@ -91,9 +96,7 @@ export const userSlice = createSlice({
       .addCase(registerUser.fulfilled, (state, action) => {
         state.isLoading = false;
         state.isAuthChecked = true;
-        state.data = action.payload.user;
-        localStorage.setItem('refreshToken', action.payload.refreshToken);
-        setCookie('accessToken', action.payload.accessToken);
+        state.data = action.payload;
       })
       .addCase(registerUser.rejected, (state, action) => {
         state.isLoading = false;
@@ -107,9 +110,7 @@ export const userSlice = createSlice({
       .addCase(loginUser.fulfilled, (state, action) => {
         state.isLoading = false;
         state.isAuthChecked = true;
-        state.data = action.payload.user;
-        localStorage.setItem('refreshToken', action.payload.refreshToken);
-        setCookie('accessToken', action.payload.accessToken);
+        state.data = action.payload;
       })
       .addCase(loginUser.rejected, (state, action) => {
         state.isLoading = false;
@@ -135,7 +136,7 @@ export const userSlice = createSlice({
       })
       .addCase(getUser.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.data = action.payload.user;
+        state.data = action.payload;
       })
       .addCase(getUser.rejected, (state, action) => {
         state.isLoading = false;
@@ -148,7 +149,7 @@ export const userSlice = createSlice({
       })
       .addCase(updateUser.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.data = action.payload.user;
+        state.data = action.payload;
       })
       .addCase(updateUser.rejected, (state, action) => {
         state.isLoading = false;

@@ -1,5 +1,10 @@
 import { orderBurgerApi } from '@api';
-import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
+import {
+  createAsyncThunk,
+  createSlice,
+  nanoid,
+  PayloadAction
+} from '@reduxjs/toolkit';
 import { TConstructorIngredient, TIngredient, TOrder } from '@utils-types';
 
 export type TOrderBurgerState = {
@@ -32,18 +37,28 @@ export const constructorSlice = createSlice({
   name: 'constructorSlice',
   initialState,
   reducers: {
-    addBun: (state, action: PayloadAction<TIngredient>) => {
-      state.constructorItems.bun = {
-        ...action.payload,
-        id: (Date.now() + Math.random()).toString()
-      };
+    addBun: {
+      reducer: (state, action: PayloadAction<TConstructorIngredient>) => {
+        state.constructorItems.bun = action.payload;
+      },
+      prepare: (ingredient: TIngredient) => ({
+        payload: {
+          ...ingredient,
+          id: nanoid()
+        }
+      })
     },
 
-    addIngredient: (state, action: PayloadAction<TIngredient>) => {
-      state.constructorItems.ingredients.push({
-        ...action.payload,
-        id: (Date.now() + Math.random()).toString()
-      });
+    addIngredient: {
+      reducer: (state, action: PayloadAction<TConstructorIngredient>) => {
+        state.constructorItems.ingredients.push(action.payload);
+      },
+      prepare: (ingredient: TIngredient) => ({
+        payload: {
+          ...ingredient,
+          id: nanoid()
+        }
+      })
     },
 
     removeIngredient: (state, action: PayloadAction<string>) => {
