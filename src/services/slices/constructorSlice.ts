@@ -109,4 +109,13 @@ export const constructorSlice = createSlice({
   }
 });
 
+export const {
+  addBun,
+  addIngredient,
+  removeIngredient,
+  moveIngredient,
+  clearConstructor,
+  closeOrderModal
+} = constructorSlice.actions;
+
 export const constructorReducer = constructorSlice.reducer;
